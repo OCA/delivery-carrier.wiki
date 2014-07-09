@@ -1,8 +1,10 @@
 Up to now delivery methods options have 3 states : optional, optional by default and mandatory. It's not sufficient.
 Things that can be done :
+
 - allow to have select field or other field type.
 (yannick) Selection field would solve the need of optionnal mandatory option. I mean you need at least option A or option B.
 - split optional and optional state : developper might define optional option and user/admin could choose 'by default' or not
+
 (yannick) what you mean is that you want to be able to set which options are mandatory and which ones are optional in XML file. Then let the "delivery method configuration manager" (who ever could this user be) define which option should be added by default. And this should only be possible for optionnal option thus hidden for mandatory options.
 
 I think things what have be done in postlogistics for options management could be useful in base module or at least concept
