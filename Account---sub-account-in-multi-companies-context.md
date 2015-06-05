@@ -5,7 +5,7 @@ I suggest to define the chronopost implementation on this matter turn in generic
 
 florian-dacosta : Chronopost Case
 ----------------------------------------------
- I have to handle multi-accounts and subaccount. For that, Instead of implementing my config fields (account, password, etc...) directly on res.company, I create a new object (chronopost.account) with all these fields and add a one2many relation on res.company. This way, the company can handle many accounts of the same carrier. I believe this is generic to all carrier since a company an decide to have 1 accounts only for profesional client and partiular.
+ I have to handle multi-accounts and subaccount. For that, Instead of implementing my config fields (account, password, etc...) directly on res.company, I create a new object (chronopost.account) with all these fields and add a one2many relation on res.company. This way, the company can handle many accounts of the same carrier. I believe this is generic to all carrier since a company an decide to have 1 accounts only for professional client and particular.
 
 For the sub account, I just add a field parent_id on my relation (chronopost.account) so one account can have many subaccounts. This feature may not be generic, for instance postlogistics have licence instead of sub account, and it's more complicated to handle this with a simple parent_id.
 
@@ -24,7 +24,7 @@ In the specifics carrier modules, we would have to inherits this class with spec
 
 (yannick) this one make more sens to me than (1) you will already need to add fields specific to your carrier. Adding a one2many to the right classes on res_company in each module looks good.
 
-3) (david) Implement a full flexible management of this concept (a bit complex but few redondancy) :
+3) (david) Implement a full flexible management of this concept (a bit complex but few redundancy) :
 - have a model 'carrier.account' (in base_delivery_carrier_label module) to store basic fields like told florian : name, account code, url, password, carrier_name/type, company_id, etc
 - have a model to store specific carrier fields which inherits from 'carrier.account'
 
@@ -39,3 +39,9 @@ Global remarks:
 file_format: in postlogistics file_format is an option as depending on delivery method I could want a specific file format. This is maybe caused by the multiple possibilities of service for one license. one license -> multiple format. Thus I would prefer not having it there.
 - type: I wish inherits were simplier to use... this needs to be defined by view and could be invisible.
 - 2 and 3 are != ?
+- (mathieu) 
+One thing that is a major requirement for us is to be able to batch generate shipping labels. Therefore we need to have an option in the "More" menu or the tree view to generate labels for many stock.picking at once. If you think that shouldn't be generic, at least having a second module that inherits from base_delivery_carrier_label would be the minimum to keep that behavior generic across carriers.
+- (mathieu)
+We also need to retreive the cost of the delivery to later generate invoice in the process. There are multiple values like base cost, taxes, surcharge (like fuel surcharge) so those fields could be located in the stock.picking object.
+- (mathieu)
+This page is year old. I hope this will get some attention. There are lots of features that would be present like getting price for all services, getting automatically the cheapest service for a carrier or for all carrier, listing only available services, cancel shipping label, track delivery status. That's what I'm thinking at right now... Still a lot to do.
