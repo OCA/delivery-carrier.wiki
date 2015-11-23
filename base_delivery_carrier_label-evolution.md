@@ -30,6 +30,15 @@ class StockQuantPackage(models.Model):
             'target': 'new',
         }
 
+class StockPackOperation(models.Model):
+    _inherit = 'stock.pack.operation'
+
+    @api.multi
+    def open_tracking_url(self):
+        self.ensure_one()
+        if self.result_package_id and self.result_package_id.parcel_tracking:
+            self.result_package_id.open_tracking_url()
+
 
 class StockPicking(models.Model):
     _inherit = "stock.picking"
