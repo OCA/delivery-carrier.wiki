@@ -11,7 +11,7 @@ class StockQuantPackage(models.Model):
         """ In your own module:
             res = super(StockQuantPackage, self)._get_carrier_tracking_url()
             if self.carrier_id.type == 'my_carrier':
-                res = "http://my_carrier"
+                res = "http://my_carrier/%s" % self.parcel_tracking
             return res 
         """
         raise UserError(_("No carrier tracking url for this package"))
