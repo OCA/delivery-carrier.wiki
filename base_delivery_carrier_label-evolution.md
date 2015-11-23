@@ -16,6 +16,7 @@ class StockQuantPackage(models.Model):
         """
         raise UserError(_("No carrier tracking url for this package"))
 
+    # button in the interface
     @api.multi
     def open_tracking_url(self):
         self.ensure_one()
@@ -33,6 +34,7 @@ class StockQuantPackage(models.Model):
 class StockPackOperation(models.Model):
     _inherit = 'stock.pack.operation'
 
+    # button in the interface
     @api.multi
     def open_tracking_url(self):
         self.ensure_one()
